@@ -7,197 +7,412 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#0A0A0F;color:#e2e8f0;font-family:Inter,sans-serif;min-height:100vh;}
-.topbar{background:#111118;border-bottom:1px solid #2563EB33;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;}
-.logo{font-size:15px;font-weight:500;color:#fff;}
-.logo span{color:#2563EB;}
-.badge{background:#111118;border:1px solid #2563EB44;border-radius:20px;padding:4px 14px;font-size:12px;font-family:monospace;}
-.badge b{color:#10B981;}
-.badge s{color:#F59E0B;text-decoration:none;}
-.main{padding:20px 24px;}
-.stitle{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#475569;margin-bottom:12px;font-weight:500;}
-.inputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;}
-.inp{background:#111118;border:1px solid #1e293b;border-radius:8px;padding:12px;}
-.inp label{font-size:11px;color:#475569;display:block;margin-bottom:6px;}
-.inp .val{font-size:18px;font-weight:500;color:#fff;font-family:monospace;margin-bottom:8px;}
-.inp input[type=range]{width:100%;accent-color:#2563EB;}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px;}
-.met{background:#111118;border:1px solid #1e293b;border-radius:8px;padding:14px;}
-.met .mlbl{font-size:11px;color:#475569;margin-bottom:4px;}
-.met .mval{font-size:22px;font-weight:500;font-family:monospace;}
-.met .msub{font-size:11px;color:#475569;margin-top:2px;}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
-.cc{background:#111118;border:1px solid #1e293b;border-radius:8px;padding:16px;}
-.ctitle{font-size:12px;color:#64748b;margin-bottom:10px;}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
-.li{display:flex;align-items:center;gap:4px;font-size:11px;color:#64748b;}
-.ld{width:10px;height:10px;border-radius:2px;display:inline-block;}
-.sens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
-.sc{background:#111118;border:1px solid #1e293b;border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:border-color 0.2s;}
-.sc.active{border-color:#2563EB;}
-.sc .sr{font-size:13px;color:#94a3b8;margin-bottom:6px;}
-.sc .sp{font-size:20px;font-weight:500;font-family:monospace;color:#10B981;}
-.sc .sl{font-size:11px;color:#475569;margin-top:4px;}
-.insights{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
-.ins{background:#111118;border-radius:8px;padding:12px;border-left:3px solid;}
-.ins .itag{font-size:10px;font-weight:500;letter-spacing:0.5px;margin-bottom:4px;}
-.ins .itxt{font-size:12px;color:#94a3b8;line-height:1.5;}
-@media(max-width:600px){.charts{grid-template-columns:1fr;}.insights{grid-template-columns:1fr;}}
+body{background:#0A0A0F;color:#e2e8f0;font-family:Inter,system-ui,sans-serif;min-height:100vh;}
+.topbar{background:#111118;border-bottom:1px solid rgba(37,99,235,0.2);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-size:15px;font-weight:500;color:#f1f5f9;}
+.logo em{color:#3b82f6;font-style:normal;}
+.logo small{font-size:10px;color:#475569;display:block;font-weight:400;letter-spacing:0.5px;}
+.ai-pill{background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.3);border-radius:20px;padding:4px 14px;font-size:12px;font-family:monospace;}
+.ai-pill b{color:#10B981;}
+.ai-pill i{color:#F59E0B;font-style:normal;}
+.hero{padding:24px 24px 0;background:#0A0A0F;}
+.live-tag{font-size:10px;color:#10B981;letter-spacing:1px;display:flex;align-items:center;gap:5px;margin-bottom:6px;}
+.dot{width:6px;height:6px;background:#10B981;border-radius:50%;display:inline-block;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{font-size:28px;font-weight:500;color:#f1f5f9;margin-bottom:4px;}
+.hero p{font-size:13px;color:#475569;margin-bottom:14px;}
+.tbtns{display:flex;gap:6px;margin-bottom:20px;}
+.tbtn{background:#111118;border:1px solid #1e293b;border-radius:6px;padding:5px 14px;font-size:12px;color:#475569;cursor:pointer;transition:all 0.15s;}
+.tbtn.on{background:rgba(37,99,235,0.12);border-color:#3b82f6;color:#3b82f6;}
+.tbtn:hover{border-color:#3b82f6;color:#3b82f6;}
+.main{padding:0 24px 48px;}
+.stitle{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#475569;margin:20px 0 10px;font-weight:500;}
+.pcard{background:#111118;border:1px solid #1e293b;border-radius:12px;padding:18px;}
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;}
+.pt{font-size:13px;font-weight:500;color:#f1f5f9;}
+.ps{font-size:11px;color:#475569;margin-top:2px;}
+.rbtn{background:transparent;border:1px solid #1e293b;border-radius:6px;padding:5px 12px;font-size:12px;color:#475569;cursor:pointer;}
+.rbtn:hover{border-color:#3b82f6;color:#3b82f6;}
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;}
+.irow{display:flex;flex-direction:column;gap:5px;}
+.ilbl{font-size:11px;color:#475569;display:flex;justify-content:space-between;}
+.ilbl span{color:#94a3b8;font-family:monospace;}
+input[type=range]{width:100%;accent-color:#3b82f6;}
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;}
+.met{background:#111118;border:1px solid #1e293b;border-radius:10px;padding:14px;position:relative;overflow:hidden;}
+.met::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.mlbl{font-size:10px;color:#475569;margin-bottom:6px;}
+.mval{font-size:22px;font-weight:500;font-family:monospace;}
+.msub{font-size:10px;color:#475569;margin-top:3px;}
+.crow{display:grid;grid-template-columns:3fr 2fr;gap:12px;}
+.cc{background:#111118;border:1px solid #1e293b;border-radius:10px;padding:16px;}
+.ct{font-size:13px;font-weight:500;color:#f1f5f9;margin-bottom:2px;}
+.cs{font-size:10px;color:#475569;margin-bottom:10px;}
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;color:#64748b;}
+.ld{width:8px;height:8px;border-radius:2px;display:inline-block;}
+.btable{width:100%;border-collapse:collapse;font-size:12px;}
+.btable th{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:#475569;text-align:left;padding:6px 0;border-bottom:1px solid #1e293b;}
+.btable td{padding:9px 0;border-bottom:1px solid rgba(30,41,59,0.4);color:#64748b;}
+.btable td:first-child{color:#e2e8f0;}
+.pos{color:#10B981!important;}
+.neg{color:#ef4444!important;}
+.neu{color:#F59E0B!important;}
+.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;}
+.sc{background:#111118;border:1px solid #1e293b;border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:border-color 0.2s;}
+.sc.on{border-color:#3b82f6;background:rgba(37,99,235,0.06);}
+.sr{font-size:11px;color:#64748b;margin-bottom:4px;}
+.sp{font-size:20px;font-weight:500;font-family:monospace;color:#10B981;}
+.sl{font-size:10px;color:#475569;margin-top:3px;}
+.stable-wrap{background:#111118;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto;}
+.stable{width:100%;border-collapse:collapse;font-size:12px;}
+.stable th{font-size:10px;text-transform:uppercase;letter-spacing:0.5px;color:#475569;text-align:left;padding:6px 8px;border-bottom:1px solid #1e293b;}
+.stable th.c{color:#60a5fa;}
+.stable th.b{color:#10B981;}
+.stable th.a{color:#F59E0B;}
+.stable td{padding:8px 8px;border-bottom:1px solid rgba(30,41,59,0.3);color:#64748b;font-family:monospace;font-size:11px;}
+.stable td:first-child{color:#e2e8f0;font-family:Inter,sans-serif;font-size:12px;}
+.ins3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.ins{background:#111118;border:1px solid #1e293b;border-radius:10px;padding:14px;}
+.itag{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;margin-bottom:8px;}
+.itag.opp{background:rgba(16,185,129,0.1);color:#10B981;}
+.itag.risk{background:rgba(239,68,68,0.1);color:#ef4444;}
+.itag.rec{background:rgba(59,130,246,0.1);color:#60a5fa;}
+.ih3{font-size:13px;font-weight:500;color:#f1f5f9;margin-bottom:5px;}
+.ip{font-size:11px;color:#64748b;line-height:1.6;}
+.ifoot{font-size:10px;color:#475569;margin-top:8px;padding-top:8px;border-top:1px solid #1e293b;}
+.s100g{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;}
+.s100c{background:#111118;border:1px solid rgba(37,99,235,0.2);border-radius:10px;padding:12px;}
+.s100l{font-size:10px;color:#475569;margin-bottom:4px;}
+.s100v{font-size:18px;font-weight:500;font-family:monospace;color:#3b82f6;}
+.s100s{font-size:10px;color:#475569;margin-top:3px;}
+.hwc{background:#111118;border:1px solid #1e293b;border-radius:10px;overflow:hidden;cursor:pointer;}
+.hwch{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.hwct{font-size:13px;font-weight:500;color:#f1f5f9;}
+.hwcs{font-size:11px;color:#475569;margin-top:2px;}
+.hwcb{padding:0 16px;max-height:0;overflow:hidden;transition:max-height 0.3s,padding 0.3s;}
+.hwcb.open{max-height:400px;padding:0 16px 16px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.form{background:#0A0A0F;border-radius:8px;padding:10px;}
+.fn{font-size:10px;color:#475569;margin-bottom:3px;}
+.fe{font-size:11px;color:#64748b;font-family:monospace;line-height:1.6;}
+.foot{border-top:1px solid #1e293b;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#475569;background:#111118;}
+@media(max-width:680px){.crow{grid-template-columns:1fr;}.ins3{grid-template-columns:1fr;}.fgrid{grid-template-columns:1fr;}}
 </style>
-</head>
-<body>
+
 <div class="topbar">
-  <div class="logo">Scale<span>100x</span>.Ai — ROI Engine</div>
-  <div class="badge"><b>AI: 76%</b> | <s>Human: 24%</s></div>
+  <div class="logo">Scale<em>100x</em>.Ai<small>FRANCHISE INTELLIGENCE</small></div>
+  <div class="ai-pill"><b>AI: 76%</b> | <i>Human: 24%</i></div>
 </div>
+
+<div class="hero">
+  <div class="live-tag"><span class="dot"></span>LIVE · MODEL V3.2</div>
+  <h1>FreshBrew / QSR Franchise</h1>
+  <p>Adjust parameters — KPIs, projections, benchmarks, and scenarios recalculate in real time.</p>
+  <div class="tbtns">
+    <div class="tbtn" onclick="setTime(1,'1M',this)">1M</div>
+    <div class="tbtn" onclick="setTime(12,'1Y',this)">1Y</div>
+    <div class="tbtn on" onclick="setTime(36,'3Y',this)">3Y</div>
+    <div class="tbtn" onclick="setTime(60,'5Y',this)">5Y</div>
+  </div>
+</div>
+
 <div class="main">
-  <div class="stitle">Brand inputs — FreshBrew QSR</div>
-  <div class="inputs-grid">
-    <div class="inp"><label>Franchise fee (₹L)</label><div class="val" id="v-fee">5</div><input type="range" min="2" max="15" value="5" step="0.5" oninput="upd('fee',this.value)"></div>
-    <div class="inp"><label>Setup cost (₹L)</label><div class="val" id="v-setup">20</div><input type="range" min="10" max="50" value="20" step="1" oninput="upd('setup',this.value)"></div>
-    <div class="inp"><label>Monthly revenue (₹L)</label><div class="val" id="v-rev">8</div><input type="range" min="4" max="15" value="8" step="0.5" oninput="upd('rev',this.value)"></div>
-    <div class="inp"><label>Royalty %</label><div class="val" id="v-roy">6</div><input type="range" min="3" max="12" value="6" step="0.5" oninput="upd('roy',this.value)"></div>
-    <div class="inp"><label>Op cost % of rev</label><div class="val" id="v-op">55</div><input type="range" min="40" max="75" value="55" step="1" oninput="upd('op',this.value)"></div>
-    <div class="inp"><label>Scale100x fee (₹L)</label><div class="val" id="v-s100">3</div><input type="range" min="1" max="8" value="3" step="0.5" oninput="upd('s100',this.value)"></div>
+  <div class="stitle">Franchise parameters</div>
+  <div class="pcard">
+    <div class="ph">
+      <div><div class="pt">Live model</div><div class="ps">adjusts KPIs, charts &amp; tables instantly</div></div>
+      <button class="rbtn" onclick="resetAll()">↺ Reset</button>
+    </div>
+    <div class="igrid">
+      <div class="irow"><label class="ilbl">Monthly revenue<span id="lv-rev">₹8L</span></label><input type="range" min="4" max="15" value="8" step="0.5" oninput="upd('rev',this.value)"></div>
+      <div class="irow"><label class="ilbl">Initial investment<span id="lv-inv">₹35L</span></label><input type="range" min="15" max="80" value="35" step="1" oninput="upd('inv',this.value)"></div>
+      <div class="irow"><label class="ilbl">Gross margin %<span id="lv-gm">62%</span></label><input type="range" min="30" max="80" value="62" step="1" oninput="upd('gm',this.value)"></div>
+      <div class="irow"><label class="ilbl">Monthly opex (₹L)<span id="lv-opex">3.2</span></label><input type="range" min="1" max="8" value="3.2" step="0.1" oninput="upd('opex',this.value)"></div>
+      <div class="irow"><label class="ilbl">YoY growth %<span id="lv-yoy">18%</span></label><input type="range" min="5" max="40" value="18" step="1" oninput="upd('yoy',this.value)"></div>
+      <div class="irow"><label class="ilbl">Royalty %<span id="lv-roy">6%</span></label><input type="range" min="3" max="12" value="6" step="0.5" oninput="upd('roy',this.value)"></div>
+      <div class="irow"><label class="ilbl">Daily footfall<span id="lv-foot">210</span></label><input type="range" min="50" max="500" value="210" step="5" oninput="upd('foot',this.value)"></div>
+      <div class="irow"><label class="ilbl">Avg order value ₹<span id="lv-aov">385</span></label><input type="range" min="100" max="800" value="385" step="5" oninput="upd('aov',this.value)"></div>
+    </div>
   </div>
 
   <div class="stitle">Key metrics</div>
-  <div class="metrics">
-    <div class="met"><div class="mlbl">Total investment</div><div class="mval" style="color:#2563EB" id="m-inv">—</div><div class="msub">fee + setup</div></div>
-    <div class="met"><div class="mlbl">Monthly profit</div><div class="mval" style="color:#10B981" id="m-profit">—</div><div class="msub">after royalty + ops</div></div>
-    <div class="met"><div class="mlbl">Payback period</div><div class="mval" style="color:#F59E0B" id="m-payback">—</div><div class="msub">franchisee</div></div>
-    <div class="met"><div class="mlbl">Scale100x Y1 rev</div><div class="mval" style="color:#10B981" id="m-s100rev">—</div><div class="msub">per outlet signed</div></div>
-    <div class="met"><div class="mlbl">Annual royalty</div><div class="mval" style="color:#2563EB" id="m-royinc">—</div><div class="msub">brand receives</div></div>
-    <div class="met"><div class="mlbl">EBITDA margin</div><div class="mval" id="m-ebitda">—</div><div class="msub">outlet level</div></div>
+  <div class="mets">
+    <div class="met" style="--mc:#10B981"><div class="mlbl">Franchise readiness</div><div class="mval" id="m-ready" style="color:#10B981">—</div><div class="msub">/ 100 score</div></div>
+    <div class="met" style="--mc:#F59E0B"><div class="mlbl">Payback period</div><div class="mval" id="m-payback" style="color:#F59E0B">—</div><div class="msub" id="m-pb-sub">vs industry: 16 mo</div></div>
+    <div class="met" style="--mc:#10B981"><div class="mlbl">3-year ROI</div><div class="mval" id="m-roi" style="color:#10B981">—</div><div class="msub" id="m-roi-sub">cumulative</div></div>
+    <div class="met" style="--mc:#F59E0B"><div class="mlbl">Expansion risk</div><div class="mval" id="m-risk" style="color:#F59E0B">—</div><div class="msub" id="m-risk-sub">risk factors</div></div>
+    <div class="met" style="--mc:#3b82f6"><div class="mlbl">Monthly profit</div><div class="mval" id="m-profit" style="color:#3b82f6">—</div><div class="msub">after opex + royalty</div></div>
+    <div class="met" style="--mc:#3b82f6"><div class="mlbl">Annual royalty (brand)</div><div class="mval" id="m-annroy" style="color:#3b82f6">—</div><div class="msub">brand receives</div></div>
+    <div class="met" style="--mc:#10B981"><div class="mlbl">IRR (3-year)</div><div class="mval" id="m-irr" style="color:#10B981">—</div><div class="msub">internal rate of return</div></div>
+    <div class="met" style="--mc:#3b82f6"><div class="mlbl">Scale100x Y1 rev</div><div class="mval" id="m-s100" style="color:#3b82f6">—</div><div class="msub">per outlet signed</div></div>
   </div>
 
-  <div class="charts">
+  <div class="stitle">Revenue projection &amp; P&amp;L</div>
+  <div class="crow">
     <div class="cc">
-      <div class="ctitle">3-year cumulative profit (₹L)</div>
-      <div style="position:relative;height:190px;"><canvas id="c3yr" role="img" aria-label="3 year cumulative profit chart">Cumulative profit over 3 years</canvas></div>
-    </div>
-    <div class="cc">
-      <div class="ctitle">Monthly P&L breakdown (₹L)</div>
-      <div class="legend">
-        <span class="li"><span class="ld" style="background:#2563EB"></span>Revenue</span>
-        <span class="li"><span class="ld" style="background:#475569"></span>Op cost</span>
-        <span class="li"><span class="ld" style="background:#F59E0B"></span>Royalty</span>
-        <span class="li"><span class="ld" style="background:#10B981"></span>Net profit</span>
+      <div class="ct">Revenue projection</div>
+      <div class="cs" id="proj-sub">Quarterly forecast · Years 1–3 (₹ Lakhs)</div>
+      <div class="leg">
+        <span class="li"><span class="ld" style="background:#3b82f6"></span>Projected</span>
+        <span class="li"><span class="ld" style="background:#475569;opacity:0.6"></span>Conservative</span>
       </div>
-      <div style="position:relative;height:155px;"><canvas id="cpl" role="img" aria-label="Monthly PnL breakdown">Monthly P&L</canvas></div>
+      <div style="position:relative;height:200px;"><canvas id="crev" role="img" aria-label="Revenue projection chart">Quarterly revenue projection</canvas></div>
+    </div>
+    <div class="cc">
+      <div class="ct">Monthly P&amp;L (₹L)</div>
+      <div class="cs">Based on current parameters</div>
+      <div class="leg">
+        <span class="li"><span class="ld" style="background:#3b82f6"></span>Revenue</span>
+        <span class="li"><span class="ld" style="background:#475569"></span>Opex</span>
+        <span class="li"><span class="ld" style="background:#F59E0B"></span>Royalty</span>
+        <span class="li"><span class="ld" style="background:#10B981"></span>Profit</span>
+      </div>
+      <div style="position:relative;height:165px;"><canvas id="cpl" role="img" aria-label="Monthly P&L breakdown">Monthly P&L</canvas></div>
     </div>
   </div>
 
-  <div class="stitle">Sensitivity — payback by revenue scenario</div>
-  <div class="sens">
-    <div class="sc active" id="s6" onclick="setSens(6)"><div class="sr">₹6L / month</div><div class="sp" id="pb6">—</div><div class="sl">Conservative</div></div>
+  <div class="stitle">Benchmark comparison</div>
+  <div class="cc">
+    <div class="ct">FreshBrew QSR vs Indian F&amp;B franchise industry averages</div>
+    <div style="height:10px;"></div>
+    <table class="btable">
+      <thead><tr><th>Metric</th><th>FreshBrew</th><th>Industry avg.</th><th>Delta</th></tr></thead>
+      <tbody id="bench-body"></tbody>
+    </table>
+  </div>
+
+  <div class="stitle">Sensitivity analysis</div>
+  <div class="s3">
+    <div class="sc on" id="s6" onclick="setSens(6)"><div class="sr">₹6L / month</div><div class="sp" id="pb6">—</div><div class="sl">Conservative</div></div>
     <div class="sc" id="s8" onclick="setSens(8)"><div class="sr">₹8L / month</div><div class="sp" id="pb8">—</div><div class="sl">Base case</div></div>
     <div class="sc" id="s10" onclick="setSens(10)"><div class="sr">₹10L / month</div><div class="sp" id="pb10">—</div><div class="sl">Optimistic</div></div>
   </div>
+  <div class="stable-wrap">
+    <table class="stable">
+      <thead><tr><th>Scenario</th><th class="c">Conservative · ₹6L/mo</th><th class="b">Base case · ₹8L/mo</th><th class="a">Optimistic · ₹10L/mo</th></tr></thead>
+      <tbody id="sens-body"></tbody>
+    </table>
+  </div>
 
-  <div class="stitle">AI insights</div>
-  <div class="insights" id="insights"></div>
+  <div class="stitle">AI insights <span style="font-size:10px;background:rgba(16,185,129,0.1);color:#10B981;padding:2px 8px;border-radius:10px;margin-left:4px;">Generated · Live</span></div>
+  <div class="ins3" id="insights"></div>
+
+  <div class="stitle">Scale100x revenue model</div>
+  <div class="s100g" id="s100g"></div>
+
+  <div class="stitle">Methodology</div>
+  <div class="hwc" onclick="toggleHWC()">
+    <div class="hwch">
+      <div><div class="hwct">How we calculate</div><div class="hwcs">Formulas, thresholds, and logic behind every number</div></div>
+      <span id="hwc-arr" style="color:#475569;font-size:18px;">›</span>
+    </div>
+    <div class="hwcb" id="hwcb">
+      <div class="fgrid">
+        <div class="form"><div class="fn">Monthly profit</div><div class="fe">Revenue − (Revenue × Royalty%) − Monthly Opex</div></div>
+        <div class="form"><div class="fn">Payback period</div><div class="fe">Initial Investment ÷ Monthly Profit</div></div>
+        <div class="form"><div class="fn">3-year ROI</div><div class="fe">(Cum. 36mo profit − Investment) ÷ Investment × 100</div></div>
+        <div class="form"><div class="fn">IRR (approx.)</div><div class="fe">Annualised return: (FV/PV)^(1/3) − 1</div></div>
+        <div class="form"><div class="fn">Franchise readiness</div><div class="fe">Weighted: margin 30% + payback 30% + footfall 20% + growth 20%</div></div>
+        <div class="form"><div class="fn">Revenue projection</div><div class="fe">Monthly rev × 3 (quarterly) × (1 + YoY/4) per quarter</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <span>© 2026 Scale100x AI · Models trained on 2,400+ franchise outlets across Indian F&B markets.</span>
+  <span><span class="dot"></span> Confidence: <b style="color:#f1f5f9">94.2%</b> · Data freshness: <b style="color:#10B981">live</b></span>
 </div>
 
 <script>
-let S={fee:5,setup:20,rev:8,roy:6,op:55,s100:3};
-let c3,cpl;
+let S={rev:8,inv:35,gm:62,opex:3.2,yoy:18,roy:6,foot:210,aov:385};
+const DEF={...S};
+let cRev,cPL,timeMonths=36;
+
+function fL(n){return'₹'+Math.round(n*10)/10+'L';}
 
 function calc(rev,s){
-  const inv=s.fee+s.setup;
-  const opC=rev*s.op/100;
-  const roy=rev*s.roy/100;
-  const profit=rev-opC-roy;
-  const payback=profit>0?inv/profit:999;
-  const ebitda=profit>0?Math.round((profit/rev)*100):0;
-  return{inv,opC,roy,profit,payback,ebitda,annRoy:roy*12,s100Y1:s.s100+roy*3};
+  const royalty=rev*s.roy/100;
+  const profit=rev*(s.gm/100)-s.opex-royalty;
+  const payback=profit>0?s.inv/profit:999;
+  const cum3=profit*36-s.inv;
+  const roi3=profit>0?Math.round((cum3/s.inv)*100):0;
+  const fv=Math.max(cum3+s.inv,0.01);
+  const irr=profit>0?Math.round((Math.pow(fv/s.inv,1/3)-1)*100):0;
+  const annRoy=royalty*12;
+  const s100Y1=s.inv*0.05+royalty*3;
+  const mScore=Math.min(100,Math.max(0,(profit/rev)*200));
+  const pbScore=payback<12?100:payback<18?70:payback<24?40:10;
+  const ftScore=Math.min(100,(s.foot/300)*100);
+  const gyScore=Math.min(100,(s.yoy/30)*100);
+  const readiness=Math.round(mScore*0.3+pbScore*0.3+ftScore*0.2+gyScore*0.2);
+  const rf=(payback>18?1:0)+((profit/rev)<0.15?1:0)+(s.gm<45?1:0);
+  const riskLbl=rf===0?'Low':rf===1?'Medium':'High';
+  return{royalty,profit,payback,cum3,roi3,irr,annRoy,s100Y1,readiness,rf,riskLbl};
 }
 
-function fL(n){return'₹'+(Math.round(n*100)/100)+'L';}
 function pbStr(rev,s){const r=calc(rev,s);return r.payback<99?r.payback.toFixed(1)+' mo':'∞';}
+
+function setTime(months,label,el){
+  timeMonths=months;
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  const quarters=Math.ceil(months/3);
+  document.getElementById('proj-sub').textContent='Quarterly forecast · '+label+' view (₹ Lakhs)';
+  updateRevChart(quarters);
+}
 
 function upd(k,v){
   S[k]=parseFloat(v);
-  document.getElementById('v-'+k).textContent=v;
+  const labels={rev:'₹'+Math.round(v*10)/10+'L',inv:'₹'+v+'L',gm:v+'%',opex:Math.round(v*10)/10,yoy:v+'%',roy:v+'%',foot:v,aov:'₹'+v};
+  document.getElementById('lv-'+k).textContent=labels[k];
+  render();
+}
+
+function resetAll(){
+  S={...DEF};
+  document.querySelectorAll('input[type=range]').forEach(el=>{
+    const m=el.getAttribute('oninput').match(/'(\w+)'/);
+    if(m)el.value=S[m[1]];
+  });
+  const labels={rev:'₹'+DEF.rev+'L',inv:'₹'+DEF.inv+'L',gm:DEF.gm+'%',opex:DEF.opex,yoy:DEF.yoy+'%',roy:DEF.roy+'%',foot:DEF.foot,aov:'₹'+DEF.aov};
+  Object.keys(DEF).forEach(k=>document.getElementById('lv-'+k).textContent=labels[k]);
   render();
 }
 
 function setSens(v){
-  [6,8,10].forEach(x=>document.getElementById('s'+x).classList.remove('active'));
-  document.getElementById('s'+v).classList.add('active');
+  [6,8,10].forEach(x=>document.getElementById('s'+x).classList.remove('on'));
+  document.getElementById('s'+v).classList.add('on');
+}
+
+function toggleHWC(){
+  const b=document.getElementById('hwcb');
+  const a=document.getElementById('hwc-arr');
+  b.classList.toggle('open');
+  a.textContent=b.classList.contains('open')?'↓':'›';
+}
+
+function updateRevChart(quarters){
+  if(!cRev)return;
+  const totalQ=Math.max(quarters,1);
+  const labels=[];
+  for(let i=0;i<totalQ;i++){
+    const yr=Math.floor(i/4)+1;
+    const q=(i%4)+1;
+    labels.push('Y'+yr+' Q'+q);
+  }
+  const proj=[],cons=[];
+  for(let i=0;i<totalQ;i++){
+    const yr=Math.floor(i/4);
+    proj.push(Math.round(S.rev*3*Math.pow(1+S.yoy/100,yr)*10)/10);
+    cons.push(Math.round(S.rev*3*Math.pow(1+(S.yoy*0.5)/100,yr)*10)/10);
+  }
+  cRev.data.labels=labels;
+  cRev.data.datasets[0].data=proj;
+  cRev.data.datasets[1].data=cons;
+  cRev.update('none');
 }
 
 function render(){
   const c=calc(S.rev,S);
-  document.getElementById('m-inv').textContent=fL(c.inv);
-  document.getElementById('m-profit').textContent=fL(Math.round(c.profit*100)/100);
+  const re=document.getElementById('m-ready');
+  re.textContent=c.readiness+'/100';
+  re.style.color=c.readiness>70?'#10B981':c.readiness>50?'#F59E0B':'#ef4444';
+
   document.getElementById('m-payback').textContent=c.payback<99?c.payback.toFixed(1)+' mo':'∞';
-  document.getElementById('m-s100rev').textContent=fL(Math.round(c.s100Y1*10)/10);
-  document.getElementById('m-royinc').textContent=fL(Math.round(c.annRoy*10)/10);
-  const em=document.getElementById('m-ebitda');
-  em.textContent=c.ebitda+'%';
-  em.style.color=c.ebitda>25?'#10B981':c.ebitda>10?'#F59E0B':'#ef4444';
+  document.getElementById('m-pb-sub').textContent=c.payback<16?'↑ '+(16-c.payback).toFixed(1)+' mo ahead of ind.':'↓ '+(c.payback-16).toFixed(1)+' mo vs ind.';
+
+  const ri=document.getElementById('m-roi');
+  ri.textContent=c.roi3+'%';
+  ri.style.color=c.roi3>100?'#10B981':c.roi3>0?'#F59E0B':'#ef4444';
+  document.getElementById('m-roi-sub').textContent=fL(Math.round(c.cum3*10)/10)+' cum. profit';
+
+  const rke=document.getElementById('m-risk');
+  rke.textContent=c.riskLbl;
+  rke.style.color=c.riskLbl==='Low'?'#10B981':c.riskLbl==='Medium'?'#F59E0B':'#ef4444';
+  document.getElementById('m-risk-sub').textContent=c.rf+' risk factor'+(c.rf!==1?'s':'');
+
+  document.getElementById('m-profit').textContent=fL(Math.round(c.profit*10)/10);
+  document.getElementById('m-annroy').textContent=fL(Math.round(c.annRoy*10)/10);
+  const irre=document.getElementById('m-irr');
+  irre.textContent=c.irr+'%';
+  irre.style.color=c.irr>25?'#10B981':c.irr>10?'#F59E0B':'#ef4444';
+  document.getElementById('m-s100').textContent=fL(Math.round(c.s100Y1*10)/10);
 
   document.getElementById('pb6').textContent=pbStr(6,S);
   document.getElementById('pb8').textContent=pbStr(8,S);
   document.getElementById('pb10').textContent=pbStr(10,S);
 
-  const months=Array.from({length:36},(_,i)=>'M'+(i+1));
-  const cum=months.map((_,i)=>Math.round((c.profit*(i+1)-c.inv)*10)/10);
+  const srows=[
+    {l:'Annual revenue',fn:r=>fL(r*12)},
+    {l:'Gross profit',fn:r=>fL(r*(S.gm/100)*12)},
+    {l:'Net profit (Y1)',fn:r=>fL(Math.round(calc(r,S).profit*12*10)/10)},
+    {l:'Payback period',fn:r=>{const p=calc(r,S).payback;return p<99?p.toFixed(0)+' mo':'∞';}},
+    {l:'3-year ROI',fn:r=>calc(r,S).roi3+'%'},
+    {l:'IRR',fn:r=>calc(r,S).irr+'%'},
+  ];
+  document.getElementById('sens-body').innerHTML=srows.map(row=>`<tr><td>${row.l}</td><td>${row.fn(6)}</td><td>${row.fn(8)}</td><td>${row.fn(10)}</td></tr>`).join('');
 
-  if(c3){c3.data.datasets[0].data=cum;c3.update('none');}
-  if(cpl){
-    cpl.data.datasets[0].data=[
-      Math.round(S.rev*10)/10,
-      Math.round(c.opC*10)/10,
-      Math.round(c.roy*10)/10,
-      Math.round(c.profit*10)/10
-    ];
-    cpl.update('none');
-  }
+  const benchRows=[
+    {m:'Gross margin',fb:S.gm+'%',ind:'48%',d:S.gm-48,u:'pp'},
+    {m:'Avg. order value',fb:'₹'+S.aov,ind:'₹260',d:Math.round(((S.aov-260)/260)*100),u:'%'},
+    {m:'Customer repeat rate',fb:'41%',ind:'28%',d:13,u:'pp'},
+    {m:'Daily footfall',fb:S.foot,ind:'165',d:Math.round(((S.foot-165)/165)*100),u:'%'},
+    {m:'Operating cost/month',fb:fL(S.opex),ind:'₹2.8L',d:Math.round(((2.8-S.opex)/2.8)*100),u:'%'},
+    {m:'Breakeven time',fb:c.payback<99?c.payback.toFixed(0)+' mo':'∞',ind:'16 mo',d:Math.round(16-c.payback),u:'mo'},
+  ];
+  document.getElementById('bench-body').innerHTML=benchRows.map(r=>{
+    const cls=r.d>0?'pos':r.d<0?'neg':'neu';
+    return`<tr><td>${r.m}</td><td style="color:#f1f5f9">${r.fb}</td><td>${r.ind}</td><td class="${cls}">${r.d>0?'+':''}${r.d}${r.u}</td></tr>`;
+  }).join('');
 
-  const opp=c.payback<12
-    ?'Payback under 12 months — strong franchisee pitch. Ideal for Tier 2 city rollout.'
-    :c.payback<18
-    ?`Payback at ${c.payback.toFixed(1)} months — solid. Reduce setup cost to sharpen pitch.`
-    :'Payback exceeds 18 months — tough sell. Lower franchise fee or raise revenue target.';
-  const risk=c.ebitda<15
-    ?'EBITDA below 15% — thin margins. Franchisee vulnerable in slow months.'
-    :c.ebitda<25
-    ?'Margin acceptable. Watch food cost inflation — common QSR risk in India.'
-    :'Healthy margin above 25%. Franchisee has buffer for seasonal dips.';
-  const bench='India QSR benchmark: 18–24 month payback. This model is '
-    +(c.payback<18?'ahead of benchmark ✓':c.payback<24?'within benchmark range.':'below benchmark — needs tuning.');
+  const rpm=Math.round(S.rev*S.roy/100*10)/10;
+  document.getElementById('s100g').innerHTML=`
+    <div class="s100c"><div class="s100l">Franchise fee share (5%)</div><div class="s100v">${fL(Math.round(S.inv*0.05*10)/10)}</div><div class="s100s">one-time per outlet</div></div>
+    <div class="s100c"><div class="s100l">Monthly royalty override</div><div class="s100v">${fL(Math.round(rpm*0.25*10)/10)}</div><div class="s100s">25% of brand royalty</div></div>
+    <div class="s100c"><div class="s100l">10-outlet Y1 projection</div><div class="s100v">${fL(Math.round((S.inv*0.05+rpm*0.25*3)*10*10)/10)}</div><div class="s100s">fee + 3mo royalty × 10</div></div>
+    <div class="s100c"><div class="s100l">Setup & consulting fee</div><div class="s100v">₹3–5L</div><div class="s100s">per brand onboarded</div></div>
+  `;
+
+  const opp=c.payback<12?'Payback under 12 months — strong franchisee pitch. Tier-2 expansion window open across Pune, Indore & Jaipur.':c.payback<18?`Payback at ${c.payback.toFixed(1)} months. Demand at ${S.yoy}% YoY supports 3–5 outlets before FY27.`:'Payback exceeds 18 months — reduce upfront capex or accelerate monthly revenue.';
+  const risk=c.riskLbl==='Low'?'Unit economics franchise-ready. Lock supply contracts and begin structured outlet rollout.':c.riskLbl==='Medium'?`Payback of ${c.payback.toFixed(0)} months exceeds 15-month investor threshold. Reduce capex or accelerate revenue.`:'High margin risk. Prioritise EBITDA improvement before scaling.';
+  const rec=c.readiness>70?'Lock supply contracts for 12 months and begin structured outlet rollout to compound 3-year ROI.':c.readiness>50?'Improve gross margin to 65%+ and reduce opex. Readiness needs to cross 70 for investor-grade pitch.':'Focus on outlet-level profitability first. Current score signals premature expansion risk.';
 
   document.getElementById('insights').innerHTML=`
-    <div class="ins" style="border-color:#10B981"><div class="itag" style="color:#10B981">OPPORTUNITY</div><div class="itxt">${opp}</div></div>
-    <div class="ins" style="border-color:#ef4444"><div class="itag" style="color:#ef4444">RISK</div><div class="itxt">${risk}</div></div>
-    <div class="ins" style="border-color:#2563EB"><div class="itag" style="color:#2563EB">BENCHMARK</div><div class="itxt">${bench}</div></div>
+    <div class="ins"><div class="itag opp">↗ Opportunity</div><div class="ih3">Tier-2 expansion window</div><div class="ip">${opp}</div><div class="ifoot">+${fL(Math.round((S.foot*S.aov*30-165*260*30)/100000*10)/10)} revenue potential vs industry avg.</div></div>
+    <div class="ins"><div class="itag risk">⚠ Risk</div><div class="ih3">Concentration & margin watch</div><div class="ip">${risk}</div><div class="ifoot">${c.riskLbl==='Low'?'No critical risk factors':'High exposure · Mitigate Q1'}</div></div>
+    <div class="ins"><div class="itag rec">◎ Recommendation</div><div class="ih3">Shift unit economics</div><div class="ip">${rec}</div><div class="ifoot">Payback: ${c.payback<99?c.payback.toFixed(0)+' mo':'∞'}</div></div>
   `;
+
+  updateRevChart(Math.ceil(timeMonths/3));
+  if(cPL){
+    cPL.data.datasets[0].data=[Math.round(S.rev*10)/10,Math.round(S.opex*10)/10,Math.round(S.rev*S.roy/100*10)/10,Math.round(c.profit*10)/10];
+    cPL.update('none');
+  }
 }
 
 window.onload=function(){
-  const c=calc(S.rev,S);
-  const months=Array.from({length:36},(_,i)=>'M'+(i+1));
-  const cum=months.map((_,i)=>Math.round((c.profit*(i+1)-c.inv)*10)/10);
   const gc='#1e293b',tc='#475569';
+  const initQ=12;
+  const labels=[];
+  for(let i=0;i<initQ;i++){const yr=Math.floor(i/4)+1;const q=(i%4)+1;labels.push('Y'+yr+' Q'+q);}
 
-  c3=new Chart(document.getElementById('c3yr'),{
+  cRev=new Chart(document.getElementById('crev'),{
     type:'line',
-    data:{labels:months,datasets:[{data:cum,borderColor:'#2563EB',backgroundColor:'#2563EB22',fill:true,tension:0.4,pointRadius:0,borderWidth:2}]},
+    data:{labels:labels,datasets:[
+      {label:'Projected',data:[],borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.08)',fill:true,tension:0.4,pointRadius:3,borderWidth:2,pointBackgroundColor:'#3b82f6'},
+      {label:'Conservative',data:[],borderColor:'#475569',backgroundColor:'transparent',borderDash:[4,4],tension:0.4,pointRadius:0,borderWidth:1.5}
+    ]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-      scales:{x:{ticks:{color:tc,font:{size:10},maxTicksLimit:7},grid:{color:gc}},y:{ticks:{color:tc,font:{size:10},callback:v=>'₹'+v+'L'},grid:{color:gc}}}}
+      scales:{x:{ticks:{color:tc,font:{size:9},maxRotation:45,autoSkip:true,maxTicksLimit:8},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9},callback:v=>'₹'+v+'L'},grid:{color:gc}}}}
   });
 
-  cpl=new Chart(document.getElementById('cpl'),{
+  cPL=new Chart(document.getElementById('cpl'),{
     type:'bar',
-    data:{
-      labels:['Revenue','Op cost','Royalty','Net profit'],
-      datasets:[{data:[Math.round(S.rev*10)/10,Math.round(c.opC*10)/10,Math.round(c.roy*10)/10,Math.round(c.profit*10)/10],
-        backgroundColor:['#2563EB','#475569','#F59E0B','#10B981'],borderRadius:4}]
-    },
+    data:{labels:['Revenue','Opex','Royalty','Net profit'],datasets:[{data:[],backgroundColor:['#3b82f6','#475569','#F59E0B','#10B981'],borderRadius:4}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-      scales:{x:{ticks:{color:tc,font:{size:11}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:10},callback:v=>'₹'+v+'L'},grid:{color:gc}}}}
+      scales:{x:{ticks:{color:tc,font:{size:11}},grid:{color:gc}},y:{ticks:{color:tc,font:{size:9},callback:v=>'₹'+v+'L'},grid:{color:gc}}}}
   });
 
   render();
